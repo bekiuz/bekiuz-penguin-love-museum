@@ -69,7 +69,7 @@ scene.add(g);return g}
 const bird=penguin();bird.position.set(2.2,0,2);
 const floorRing=new THREE.Mesh(new THREE.TorusGeometry(.7,.025,8,48),new THREE.MeshBasicMaterial({color:'#9edfff'}));floorRing.rotation.x=Math.PI/2;floorRing.position.set(2.2,.04,2);scene.add(floorRing);
 function clearFrames(){frames.forEach(o=>{scene.remove(o.group);o.group.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material){if(Array.isArray(x.material))x.material.forEach(m=>m.dispose());else x.material.dispose()}})});frames=[]}
-function makeFrame(item,index){const group=new THREE.Group();const spacing=2.45;const col=index%5,row=Math.floor(index/5);const x=(col-2)*spacing;const z=-6.72+row*.04;const y=2.75-row*1.75;
+function makeFrame(item,index){const group=new THREE.Group();const col=index%6,row=Math.floor(index/6);const x=(col-2.5)*2.25;const z=-6.72;const y=row===0?4.0:1.8;
 const gold=mat('#c5a875',.35),dark=mat('#182337');const outer=new THREE.Mesh(new THREE.BoxGeometry(1.82,1.62,.16),gold);outer.position.set(x,y,z);group.add(outer);
 const inner=new THREE.Mesh(new THREE.BoxGeometry(1.66,1.46,.06),dark);inner.position.set(x,y,z+.1);group.add(inner);
 const plane=new THREE.Mesh(new THREE.PlaneGeometry(1.52,1.3),new THREE.MeshBasicMaterial({color:'#35465c'}));plane.position.set(x,y,z+.14);group.add(plane);
